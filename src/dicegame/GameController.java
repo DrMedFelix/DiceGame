@@ -314,7 +314,12 @@ public String verarbeiteBotZuegeBisSpieler() {
 
         Bot bot = (Bot) aktuellerSpieler;
         boolean glaubt = bot.treffeEntscheidung(aktuelleWette,getGesamtWuerfelAnzahl());
-
+        meldungen.append("\n");
+        meldungen.append(botName(bot)+" berechnet:\n");
+        meldungen.append("Wette anzweifeln: "+ bot.getLetzteWahrscheinlichkeitZweifeln() * 100 + "%"+ "\n");
+        meldungen.append("Wette erhöhen: "+ bot.getLetzteWahrscheinlichkeitErhoehen() * 100 + "%" + "\n");
+        meldungen.append("Entscheidung: " + (glaubt ? "Wette erhöhen" : "Wette anzweifeln") + "\n");
+        
         // Bot zweifelt
         if (!glaubt) {
             boolean wetteRichtig = wettBewertungsCheck(aktuelleWette,aktuellerWettsteller,bot);

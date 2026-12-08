@@ -463,8 +463,12 @@ private void markiereAktivenSpieler(int aktiverIndex) {
             felder[i][j] = new javax.swing.JTextField(2);
             felder[i][j].setEditable(false);
             felder[i][j].setHorizontalAlignment(javax.swing.JTextField.CENTER);
-            felder[i][j].setText(String.valueOf(wuerfe.get(j)));
-            felder[i][j].setText("?");
+            if(i == 0) {
+                felder[i][j].setText(String.valueOf(wuerfe.get(j)));
+                felder[i][j].setBackground(java.awt.Color.WHITE); //0 = Spieler!!!
+            } else {
+                felder[i][j].setText("?");
+            }
             panels[i].add(felder[i][j]);
         }
         panels[i].revalidate();
